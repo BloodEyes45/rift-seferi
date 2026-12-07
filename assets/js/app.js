@@ -1110,6 +1110,7 @@ function sortCards() {
 }
 
 function refreshAll() {
+  renderSpotlight();
   renderStats();
   renderJournal();
   renderBadges();
@@ -1265,6 +1266,7 @@ el.modal.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeModal();
+    closeHelp();
     return;
   }
   const tag = (event.target.tagName || "").toLowerCase();
@@ -1275,9 +1277,31 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "/" && !typing) {
     event.preventDefault();
+    closeHelp();
     closeModal();
     el.search.focus();
   }
+  if (event.key === "?" && !typing) {
+    event.preventDefault();
+    toggleHelp();
+  }
+});
+
+function toggleHelp() {
+  const m = document.getElementById("helpModal");
+  if (!m) return;
+  if (m.hidden) { m.hidden = false; document.body.style.overflow = "hidden"; }
+  else { m.hidden = true; document.body.style.overflow = ""; }
+}
+function closeHelp() {
+  const m = document.getElementById("helpModal");
+  if (!m) return;
+  m.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-close-help]")) closeHelp();
 });
 
 el.winBtn.addEventListener("click", () => {
@@ -1299,6 +1323,7 @@ el.soundBtn.addEventListener("click", () => {
 el.shareBtn.addEventListener("click", shareProgress);
 el.resetBtn.addEventListener("click", resetAll);
 el.resetBtn2.addEventListener("click", resetAll);
+document.getElementById("helpBtn").addEventListener("click", toggleHelp);
 
 el.exportBtn.addEventListener("click", exportBackup);
 el.importBtn.addEventListener("click", () => el.importFile.click());
@@ -1410,9 +1435,105 @@ function importBackup(file) {
   reader.readAsText(file);
 }
 
+/* --------------------------------------------------------- günün şampiyonu */
+function championOfDay() {
+  const now = new Date();
+  const seed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 50 + now.getDate();
+  const pool = CHAMPIONS.filter((c) => state.results[c.id] !== "win");
+  const list = pool.length ? pool : CHAMPIONS;
+  return list[seed % list.length];
+}
+
+function renderSpotlight() {
+  const c = championOfDay();
+  if (!c) return;
+  const img = document.getElementById("spotImg");
+  const name = document.getElementById("spotName");
+  const title = document.getElementById("spotTitle");
+  const roles = document.getElementById("spotRoles");
+  if (img) {
+    img.src = `assets/champions/${c.id}.webp`;
+    img.alt = `${c.name} — ${c.title}`;
+    img.onerror = () => { img.src = "assets/img/champ-placeholder.webp"; img.onerror = null; };
+  }
+  if (name) name.textContent = c.name;
+  if (title) title.textContent = c.title;
+  if (roles) {
+    roles.replaceChildren(...c.roles.map((r) => {
+      const span = document.createElement("span");
+      span.textContent = r;
+      return span;
+    }));
+  }
+}
+
+/* --------------------------------------------------------------- yıldızlar */
+function initStars() {
+  const canvas = document.getElementById("stars");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0;
+  let h = 0;
+  const stars = [];
+  const COUNT = 70;
+
+  function resize() {
+    w = canvas.width = window.innerWidth * devicePixelRatio;
+    h = canvas.height = window.innerHeight * devicePixelRatio;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  }
+
+  function seed() {
+    stars.length = 0;
+    for (let i = 0; i < COUNT; i += 1) {
+      stars.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.6 + 0.2,
+        v: Math.random() * 0.08 + 0.02,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  resize();
+  seed();
+  window.addEventListener("resize", () => {
+    resize();
+    seed();
+  });
+
+  let t = 0;
+  const tick = () => {
+    t += 0.016;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (const s of stars) {
+      const twinkle = 0.5 + 0.5 * Math.sin(t * s.v * 6 + s.phase);
+      ctx.globalAlpha = s.a * (0.6 + 0.4 * twinkle);
+      ctx.fillStyle = Math.random() > 0.92 ? "#f472b6" : Math.random() > 0.7 ? "#22d3ee" : "#c4b5fd";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      s.y += s.v * 0.4;
+      if (s.y > window.innerHeight + 4) {
+        s.y = -4;
+        s.x = Math.random() * window.innerWidth;
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 /* --------------------------------------------------------------------- init */
 function init() {
+  initStars();
   renderMarquee();
+  renderSpotlight();
   renderGrid();
   sortCards();
   refreshAll();

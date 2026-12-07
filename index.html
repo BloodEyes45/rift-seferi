@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <a class="skip" href="#cark">Çarka geç</a>
 
   <header class="site-head">
@@ -155,6 +156,24 @@
         </aside>
       </div>
     </section>
+
+    <section class="spotlight wrap" id="spotlight">
+      <div class="spotlight-card">
+        <div class="spotlight-art">
+          <img id="spotImg" alt="" />
+        </div>
+        <div class="spotlight-body">
+          <p class="spotlight-kicker">Günün şampiyonu</p>
+          <h3 id="spotName"></h3>
+          <p class="spotlight-title" id="spotTitle"></p>
+          <div class="role-chips" id="spotRoles"></div>
+          <p class="spotlight-note">Bu şampiyon bugün için seçildi. Kazanırsan mühürlenir, kaybedersen havuza döner.</p>
+          <a class="btn quiet small" href="#cark">Çarka git</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><img src="assets/img/divider.svg" alt="" /></div>
 
     <section class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack"></div>
@@ -353,6 +372,7 @@
         <button class="ghost-btn" id="importBtn" type="button">Yedeği yükle</button>
         <input id="importFile" type="file" accept="application/json,.json" hidden />
         <button class="ghost-btn" id="resetBtn2" type="button">Seferi sıfırla</button>
+        <button class="ghost-btn" id="helpBtn" type="button">Kısayollar</button>
       </div>
     </div>
     <p class="foot-legal">Şampiyon görselleri Riot Games'e aittir; bu site hayran projesidir, Riot ile bağlantılı değildir.</p>
@@ -384,6 +404,24 @@
           <button class="btn loss" type="button" data-act="loss">Kaybettim</button>
           <button class="btn quiet small" type="button" data-act="clear">Kaydı sil</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-backdrop" data-close-help="1"></div>
+    <div class="modal-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="modal-close" type="button" data-close-help="1" aria-label="Kapat">×</button>
+      <div class="modal-body" style="grid-column:1/-1">
+        <p class="modal-kicker">Kısayollar</p>
+        <h3 id="helpTitle">Klavye kısayolları</h3>
+        <ul class="help-list">
+          <li><kbd>Boşluk</kbd> Çarkı çevir</li>
+          <li><kbd>/</kbd> Aramaya odaklan</li>
+          <li><kbd>Esc</kbd> Modalı kapat</li>
+          <li><kbd>?</kbd> Bu pencereyi aç</li>
+        </ul>
+        <p class="help-note">İlerleme tarayıcıda saklanır; yedek almayı unutma.</p>
       </div>
     </div>
   </div>

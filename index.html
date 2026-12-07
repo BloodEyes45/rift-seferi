@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rift Seferi · 173 Şampiyon, Tek Kural</title>
+  <meta name="description" content="173 şampiyonun her biriyle en az bir galibiyet. Çark sıradaki şampiyonu seçer, kazandıkların kilitlenir, kaybettiklerin havuza döner." />
+  <meta name="theme-color" content="#06050f" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/cormorant-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/barlowcond-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#cark">Çarka geç</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/logo.webp" alt="" width="40" height="40" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-line">Rift Seferi</span>
+          <span class="brand-sub">173 · tek kural</span>
+        </span>
+      </a>
+
+      <nav class="head-nav" aria-label="Bölümler">
+        <a href="#cark">Çark</a>
+        <a href="#liste">Şampiyonlar</a>
+        <a href="#gunluk">Günlük</a>
+        <a href="#basarim">Başarımlar</a>
+      </nav>
+
+      <div class="head-tools">
+        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="Sesi aç / kapat">
+          <span class="icon-btn-label">Ses</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="snd-wave" d="M4 9.5h3L11 6v12l-4-3.5H4z" fill="currentColor" />
+            <path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path class="snd-off" d="M15 9.5 20 15M20 9.5 15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="shareBtn" type="button" title="İlerlemeyi kopyala">
+          <span class="icon-btn-label">Paylaş</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v11M8.5 6.5 12 3l3.5 3.5M5 13v6.5h14V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button class="ghost-btn" id="resetBtn" type="button">Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 1101px)" type="image/webp" srcset="assets/img/arena-1440.webp" />
+          <source media="(min-width: 701px)" type="image/webp" srcset="assets/img/arena-1200.webp" />
+          <source type="image/webp" srcset="assets/img/arena-800.webp" />
+          <img src="assets/img/arena.webp" alt="" width="1568" height="672" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-tag">Sezon I</span>
+            <span>173 şampiyon · tek kural · bir sefer</span>
+          </p>
+
+          <h1>
+            Her şampiyonla
+            <span class="display-italic">bir kez</span>
+            <span class="h1-rule">
+              kazanacaksın.
+              <svg class="h1-stroke" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 13C78 5 176 3 264 7c50 2 96 5 152 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="lede">
+            Kazandığın şampiyon kapanır, kaybettiğin havuza döner. Sıradaki çarı sen seçmiyorsun —
+            çark seçiyor. 173 galibiyet, tek sefer.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="#cark">
+              Çarkı çevir
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn quiet" href="#liste">Şampiyon listesi</a>
+          </div>
+
+          <ol class="rules">
+            <li>
+              <span class="rule-num">01</span>
+              <span><b>Galibiyet kilitler.</b> Kazandığın şampiyon bir daha ne listede ne çarkta açılır.</span>
+            </li>
+            <li>
+              <span class="rule-num">02</span>
+              <span><b>Kayıp geri döner.</b> Kaybettiğin çarla tekrar denersin, deneme sayısı günlüğe işlenir.</span>
+            </li>
+            <li>
+              <span class="rule-num">03</span>
+              <span><b>Kararı çark verir.</b> Rol daraltabilirsin ama şampiyonu sen seçemezsin.</span>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="ledger" aria-label="Sefer durumu">
+          <div class="ledger-head">
+            <span class="ledger-kicker">Sefer kaydı</span>
+            <span class="ledger-seal">
+              <img src="assets/img/logo.webp" alt="" width="52" height="52" />
+            </span>
+          </div>
+
+          <div class="ledger-big">
+            <span id="pctText">0</span><i>%</i>
+          </div>
+          <p class="ledger-sub"><b id="statDoneTop">0</b> / <span id="statTotal">173</span> şampiyon mühürlendi</p>
+
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="173" aria-valuenow="0" id="meter">
+            <div class="meter-fill" id="barFill"></div>
+            <span class="meter-tick" style="left:25%"></span>
+            <span class="meter-tick" style="left:50%"></span>
+            <span class="meter-tick" style="left:75%"></span>
+          </div>
+
+          <dl class="ledger-rows">
+            <div>
+              <dt>Mühürlü</dt>
+              <dd id="statDone">0</dd>
+            </div>
+            <div>
+              <dt>Denemede</dt>
+              <dd id="statLoss">0</dd>
+            </div>
+            <div>
+              <dt>Havuzda</dt>
+              <dd id="statLeft">173</dd>
+            </div>
+          </dl>
+
+          <div class="ledger-foot">
+            <p><span id="daysText">Bugün başladı</span></p>
+            <p>Seri <b id="streakNow">0</b> · en iyi <b id="streakBest">0</b></p>
+          </div>
+
+          <p class="ledger-note" id="poolInfo">Havuzda 173 şampiyon</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+      <div class="marquee-fade"></div>
+      <p class="marquee-caption">173 şampiyon · bir sefer · bir kural</p>
+    </section>
+
+    <section class="section wrap" id="cark">
+      <header class="sec-head">
+        <span class="sec-num">I</span>
+        <div>
+          <h2>Kader çarkı</h2>
+          <p class="sub">
+            Havuzda yalnızca henüz mühürlenmemiş şampiyonlar var. Kazandığın bir şampiyon çarkta bir daha görünmez.
+          </p>
+        </div>
+      </header>
+
+      <div class="wheel-grid">
+        <div class="wheel-col">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true">
+              <span></span>
+            </div>
+            <canvas id="wheel" width="1120" height="1120" aria-label="Şampiyon çarkı" role="img"></canvas>
+            <div class="wheel-plate" aria-hidden="true">
+              <span id="wheelCount">12</span>
+              <span>şampiyon</span>
+            </div>
+          </div>
+
+          <div class="wheel-tools">
+            <label class="field">
+              <span class="field-label">Çark havuzu</span>
+              <select id="wheelRole">
+                <option value="all">Tüm roller</option>
+                <option value="Savaşçı">Savaşçı</option>
+                <option value="Büyücü">Büyücü</option>
+                <option value="Suikastçı">Suikastçı</option>
+                <option value="Nişancı">Nişancı</option>
+                <option value="Destek">Destek</option>
+                <option value="Tank">Tank</option>
+              </select>
+            </label>
+            <p class="wheel-hint">Boşluk tuşu da çevirir.</p>
+          </div>
+        </div>
+
+        <aside class="draw-panel">
+          <div class="draw-empty" id="drawEmpty">
+            <div class="draw-emblem">
+              <img src="assets/img/logo.webp" alt="" width="120" height="120" />
+            </div>
+            <h3>Çark hazır</h3>
+            <p>Kararsız kaldığın an için yapıldı. Çevir, çıkan şampiyonu oyna, sonucu işaretle.</p>
+            <p class="draw-tip">Kazanırsan mühürlenir. Kaybedersen yarın yine karşında.</p>
+          </div>
+
+          <div class="draw-result" id="drawResult" hidden>
+            <div class="draw-art">
+              <img id="drawImg" alt="" />
+            </div>
+            <div class="draw-body">
+              <p class="stamp" id="drawStatus">Çarktan çıktı</p>
+              <h3 id="drawName"></h3>
+              <p class="draw-title" id="drawTitle"></p>
+              <div class="role-chips" id="drawRoles"></div>
+              <div class="draw-actions">
+                <button class="btn win" id="winBtn" type="button">Galibiyet</button>
+                <button class="btn loss" id="lossBtn" type="button">Mağlubiyet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="draw-foot">
+            <button class="btn primary wide" id="spinBtn" type="button">Çarkı çevir</button>
+            <p class="pool-line" id="poolLine"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="liste">
+      <header class="sec-head row">
+        <span class="sec-num">II</span>
+        <div class="sec-head-main">
+          <h2>Şampiyon defteri</h2>
+          <p class="sub">Karta dokun, durumunu değiştir. Mühürlü kartlar kapanır.</p>
+        </div>
+        <p class="roster-count"><span id="filteredCount">173</span> / 173 gösteriliyor</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Duruma göre filtrele">
+          <button class="seg is-active" data-filter="all" type="button">Tümü <b id="cAll">173</b></button>
+          <button class="seg" data-filter="none" type="button">Oynanmadı <b id="cNone">173</b></button>
+          <button class="seg" data-filter="loss" type="button">Denemede <b id="cLoss">0</b></button>
+          <button class="seg" data-filter="win" type="button">Mühürlü <b id="cWin">0</b></button>
+        </div>
+
+        <label class="sort">
+          <span class="field-label">Sırala</span>
+          <select id="sortBy">
+            <option value="default">Defter sırası</option>
+            <option value="name">İsim (A–Z)</option>
+            <option value="win">Mühürlü önce</option>
+            <option value="loss">Denemede önce</option>
+            <option value="role">Role göre</option>
+            <option value="attempts">En çok denenler</option>
+          </select>
+        </label>
+
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="m15.8 15.8 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input id="search" type="search" placeholder="Şampiyon, unvan veya rol ara" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+
+      <div class="roles" id="roleFilters">
+        <button class="chip is-active" data-role="all" type="button">Tüm roller</button>
+        <button class="chip" data-role="Savaşçı" type="button">Savaşçı</button>
+        <button class="chip" data-role="Büyücü" type="button">Büyücü</button>
+        <button class="chip" data-role="Suikastçı" type="button">Suikastçı</button>
+        <button class="chip" data-role="Nişancı" type="button">Nişancı</button>
+        <button class="chip" data-role="Destek" type="button">Destek</button>
+        <button class="chip" data-role="Tank" type="button">Tank</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="emptyState" hidden>Bu filtreye uyan şampiyon yok.</p>
+    </section>
+
+    <section class="section wrap" id="gunluk">
+      <header class="sec-head row">
+        <span class="sec-num">III</span>
+        <div class="sec-head-main">
+          <h2>Sefer günlüğü</h2>
+          <p class="sub">En son kaydettiklerin. Her deneme buraya işlenir; en fazla 40 kayıt tutulur.</p>
+        </div>
+        <p class="roster-count"><span id="attemptCount">0</span> kayıt</p>
+      </header>
+
+      <div class="journal">
+        <ol class="journal-list" id="historyList"></ol>
+        <p class="journal-empty" id="historyEmpty">
+          Henüz kayıt yok. Çarkı çevir, ilk sonucu işaretle — günlük buradan başlar.
+        </p>
+
+        <aside class="journal-side">
+          <p class="journal-side-kicker">Özet</p>
+          <div class="journal-stat"><span>Toplam deneme</span><b id="attemptTotal">0</b></div>
+          <div class="journal-stat"><span>Mühürlenen</span><b id="sealedTotal">0</b></div>
+          <div class="journal-stat"><span>En uzun seri</span><b id="bestStreak">0</b></div>
+
+          <div class="goal">
+            <div class="goal-head">
+              <span>Bugünün hedefi</span>
+              <b><span id="todayWins">0</span> / 3</b>
+            </div>
+            <div class="goal-bar"><i id="goalFill"></i></div>
+            <p class="goal-note" id="goalNote">Bugün henüz galibiyet yok</p>
+          </div>
+          <p class="journal-quote">“173 şampiyonun hepsi bir gün mühürlenir; sadece sırası belirsiz.”</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="basarim">
+      <header class="sec-head row">
+        <span class="sec-num">IV</span>
+        <div class="sec-head-main">
+          <h2>Başarımlar</h2>
+          <p class="sub">Seferin kilometre taşları. Rozetler mevcut durumdan hesaplanır; ayrı bir kayıt tutulmaz.</p>
+        </div>
+        <p class="roster-count"><span id="badgeCount">0</span> / <span id="badgeTotal">10</span> açıldı</p>
+      </header>
+
+      <div class="badges" id="badgeGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <span class="foot-mark"><img src="assets/img/logo.webp" alt="" width="36" height="36" /></span>
+        <div>
+          <p class="foot-title">Rift Seferi</p>
+          <p class="foot-note">Kişisel meydan okuma defteri · ilerleme bu tarayıcıda saklanır.</p>
+        </div>
+      </div>
+      <div class="foot-tools">
+        <button class="ghost-btn" id="exportBtn" type="button">Yedeği indir</button>
+        <button class="ghost-btn" id="importBtn" type="button">Yedeği yükle</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+        <button class="ghost-btn" id="resetBtn2" type="button">Seferi sıfırla</button>
+      </div>
+    </div>
+    <p class="foot-legal">Şampiyon görselleri Riot Games'e aittir; bu site hayran projesidir, Riot ile bağlantılı değildir.</p>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button class="modal-close" type="button" data-close="1" aria-label="Kapat">×</button>
+      <div class="modal-art">
+        <img id="mSplash" alt="" />
+        <span class="stamp modal-stamp" id="mStatus">Oynanmadı</span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-kicker">Şampiyon dosyası</p>
+        <h3 id="mName"></h3>
+        <p class="modal-title" id="mTitle"></p>
+        <div class="role-chips" id="mRoles"></div>
+        <p class="modal-attempts" id="mAttempts"></p>
+        <p class="modal-note" id="mNote"></p>
+
+        <label class="note-field">
+          <span class="field-label">Kişisel not</span>
+          <textarea id="mNoteInput" rows="2" maxlength="160" placeholder="Bu şampiyonla ilgili aklında kalan…"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn win" type="button" data-act="win">Galibiyet aldım</button>
+          <button class="btn loss" type="button" data-act="loss">Kaybettim</button>
+          <button class="btn quiet small" type="button" data-act="clear">Kaydı sil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti"></canvas>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
